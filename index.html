@@ -1,0 +1,324 @@
+<!-- aha-build-id: bmxjbnd4ecl091xpc -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor & Bean — Coffee in Los Angeles</title>
+  <meta name="description" content="Harbor & Bean is a quiet Silver Lake coffee shop serving single-origin espresso, pour-overs, and morning pastries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1612;
+      --muted: #5c534c;
+      --paper: #f7f1ea;
+      --cream: #fffaf5;
+      --line: #e4d8cc;
+      --accent: #8b3d1b;
+      --accent-dark: #6e2f14;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .logo {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    nav { display: flex; gap: 24px; font-size: 0.95rem; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 4px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28,22,18,.15) 20%, rgba(28,22,18,.72) 100%);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 48px 0 64px;
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      opacity: .9;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+    }
+    .hero p {
+      max-width: 38ch;
+      margin: 16px 0 28px;
+      font-size: 1.15rem;
+      color: #f4ece4;
+    }
+    section { padding: 72px 0; }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .lede { color: var(--muted); max-width: 52ch; margin-bottom: 36px; }
+    .hours {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .hours-grid, .menu-grid, .proof-grid {
+      display: grid;
+      gap: 24px;
+    }
+    .hours-grid { grid-template-columns: 1.2fr .8fr; align-items: center; }
+    .hours img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .hours dl { display: grid; gap: 10px; }
+    .hours dt { font-weight: 600; }
+    .hours dd { color: var(--muted); margin-bottom: 8px; }
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    .item { padding-top: 16px; border-top: 1px solid var(--line); }
+    .item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .item p { color: var(--muted); font-size: 0.95rem; }
+    .item .price { margin-top: 10px; font-weight: 600; color: var(--accent); }
+    .proof { background: var(--paper); }
+    .proof-grid { grid-template-columns: repeat(3, 1fr); }
+    blockquote {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-radius: 6px;
+    }
+    blockquote p { margin-bottom: 16px; }
+    .who { display: flex; align-items: center; gap: 12px; }
+    .who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    .who strong { display: block; font-size: 0.95rem; }
+    .who span { color: var(--muted); font-size: 0.85rem; }
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 420px;
+    }
+    label { font-size: 0.9rem; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font: inherit;
+      background: #fff;
+    }
+    .note { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .ok { display: none; color: var(--accent-dark); font-weight: 600; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hours-grid, .menu-grid, .proof-grid { grid-template-columns: 1fr; }
+      .hours img { height: 220px; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Harbor & Bean</div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn" href="#visit">Stop by this week</a>
+    </header>
+  </div>
+
+  <section class="hero" aria-label="Harbor and Bean storefront">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80" alt="Barista pouring espresso into a ceramic cup at a sunlit cafe counter">
+    <div class="hero-copy">
+      <p class="kicker">Silver Lake · Los Angeles</p>
+      <h1>A quieter cup in a loud city.</h1>
+      <p>Single-origin espresso, slow pour-overs, and morning pastries from our neighbors on Sunset.</p>
+      <a class="btn" href="#visit">Reserve a table</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>What we pour</h2>
+      <p class="lede">Small menu, roasted in-house twice a week. Nothing extra, nothing rushed.</p>
+      <div class="menu-grid">
+        <article class="item">
+          <h3>House espresso</h3>
+          <p>Chocolate, toasted almond, and a clean finish. Served as a double or cortado.</p>
+          <p class="price">$4.50</p>
+        </article>
+        <article class="item">
+          <h3>Silver Lake pour-over</h3>
+          <p>Rotating Ethiopian or Colombian lots, brewed to order on Kalita Wave.</p>
+          <p class="price">$6.00</p>
+        </article>
+        <article class="item">
+          <h3>Morning bun</h3>
+          <p>Orange blossom, brown sugar, and butter — baked next door at Lucia.</p>
+          <p class="price">$4.75</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="hours">
+    <div class="wrap hours-grid">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80" alt="Empty wooden cafe tables by a window with plants and warm afternoon light">
+      <div>
+        <h2>Open most days</h2>
+        <p class="lede">Come for the first pour at 7, stay through the last batch at 4.</p>
+        <dl>
+          <dt>Monday – Friday</dt>
+          <dd>7:00am – 4:00pm</dd>
+          <dt>Saturday – Sunday</dt>
+          <dd>8:00am – 3:00pm</dd>
+          <dt>Find us</dt>
+          <dd>2814 Sunset Blvd, Los Angeles, CA 90026</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <h2>Regulars say</h2>
+      <p class="lede">A few notes from people who live a few blocks away.</p>
+      <div class="proof-grid">
+        <blockquote>
+          <p>“I can actually hear myself think. Best cortado east of Vermont.”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Portrait of Maya Chen">
+            <div><strong>Maya Chen</strong><span>Silver Lake</span></div>
+          </div>
+        </blockquote>
+        <blockquote>
+          <p>“They remember my order and never rush the pour-over. That’s rare here.”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Portrait of Luis Ortega">
+            <div><strong>Luis Ortega</strong><span>Echo Park</span></div>
+          </div>
+        </blockquote>
+        <blockquote>
+          <p>“Saturday morning bun, window seat, and I’m set for the week.”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80" alt="Portrait of Priya Shah">
+            <div><strong>Priya Shah</strong><span>Los Feliz</span></div>
+          </div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2>Save a seat</h2>
+      <p class="lede">Tell us when you’re coming. We’ll hold a two-top by the window if we can.</p>
+      <form id="reserve">
+        <label for="name">Name</label>
+        <input id="name" name="name" required autocomplete="name">
+        <label for="when">Day & time</label>
+        <input id="when" name="when" placeholder="Saturday 9:30am" required>
+        <label for="note">Anything we should know</label>
+        <textarea id="note" name="note" rows="3" placeholder="Window seat, oat milk, etc."></textarea>
+        <button class="btn" type="submit">Request a table</button>
+        <p class="note">This is a demo request — nothing is sent yet.</p>
+        <p class="ok" id="ok" role="status">Thanks — we’ll look for you.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>Harbor & Bean · Silver Lake</span>
+      <span>hello@harborandbean.la · (323) 555-0148</span>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("reserve").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("ok").style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
+
+<script>/*aha-img-guard v2.1:user-relative-no-stock*/(function(){var API="https://skycastle.ai/api/img-search?q=";var bad=/images\.unsplash\.com|source\.unsplash\.com|picsum\.photos|loremflickr\.com|placekitten/;function tile(i){try{var d=document.createElement("div");d.style.cssText="width:100%;height:100%;min-height:120px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e9dfd2,#cdb89a);color:#6b5d49;font:600 14px system-ui;text-align:center;padding:10px;box-sizing:border-box";d.textContent=i.getAttribute("alt")||"";if(i.parentNode)i.parentNode.replaceChild(d,i);}catch(e){}}function real(i){var q=(i.getAttribute("alt")||"").trim();if(!q){tile(i);return;}fetch(API+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){if(d&&d.url){i.onerror=function(){tile(i);};i.src=d.url;}else tile(i);}).catch(function(){tile(i);});}function userRel(sa){return!!sa&&!/^https?:\/\//i.test(sa)&&!/^\/\//.test(sa)&&!/^data:/i.test(sa)&&!/^blob:/i.test(sa);}function chk(i){if(i.__ag)return;try{if(i.closest&&i.closest("nav,footer"))return;if(i.closest&&i.closest("header")&&/\b(logo|brand|icon|wordmark)\b/i.test(i.getAttribute("alt")||""))return;}catch(e){}var s=(i.currentSrc||i.src||i.getAttribute("src")||"").trim();var sa=(i.getAttribute("src")||"").trim();var alt=(i.getAttribute("alt")||"").trim();if(bad.test(s)){i.__ag=1;real(i);return;}if(/^https?:\/\//.test(s)){i.__ag=1;i.addEventListener("error",function(){real(i);});return;}if(!sa){if(alt){i.__ag=1;real(i);}return;}i.__ag=1;var fail=function(){if(userRel(sa))tile(i);else real(i);};if(i.complete&&i.naturalWidth===0){fail();return;}i.addEventListener("error",fail);}function scan(){document.querySelectorAll("img").forEach(chk);}try{new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});}catch(e){}document.addEventListener("DOMContentLoaded",scan);window.addEventListener("load",function(){scan();setTimeout(scan,800);setTimeout(scan,2000);});})();</script>
